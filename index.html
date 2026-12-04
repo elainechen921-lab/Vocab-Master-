@@ -65,14 +65,14 @@ table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}th,td{bo
 .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:10px}.lb{display:flex;align-items:center;justify-content:center;height:4.5rem;border-radius:14px;font:700 1.6rem Poppins,sans-serif;color:var(--tx);text-decoration:none;box-shadow:0 2px 6px #0002}
 @media(max-width:600px){.rb{grid-template-columns:1fr}.og,.rg{grid-template-columns:1fr}.mg{grid-template-columns:repeat(2,1fr)}.bx{width:2.3rem;height:2.8rem;font-size:1.3rem}}
 </style></head><body>
-<h1>Vocabulary Master</h1><div style="text-align:center;font-size:.7rem;color:#999;margin-top:-6px">版本 2026-11-11 a</div>
+<h1>Vocabulary Master</h1><div style="text-align:center;font-size:.7rem;color:#999;margin-top:-6px">版本 2026-12-04 a</div>
 <div class="hd"><span>字母 <select id="ls"></select></span><span id="who"></span><span class="fz">字體 <button onclick="setFz(100)" data-z="100">小</button><button onclick="setFz(125)" data-z="125">中</button><button onclick="setFz(150)" data-z="150">大</button></span><button class="tb" style="min-height:30px;padding:3px 10px" onclick="relogin()">換人</button><a id="hm" class="tb" style="display:none;text-decoration:none;min-height:30px;padding:4px 10px;color:var(--tx)">🏠 字母選單</a><span id="sy"></span></div>
 <div class="tabs" id="tabs"></div><div id="main"></div>
 <div class="ov" id="ov"><div><b style="font:700 1.2rem Poppins">請輸入你的資料</b>
 <input id="lc" placeholder="班級（例如 801）"><input id="lt" placeholder="座號（例如 5）" inputmode="numeric"><input id="ln" placeholder="姓名">
-<button class="go" onclick="login()">開始練習</button></div></div>
+<div style="font-size:.8rem;color:#777;margin:4px 0">換裝置時，請輸入<b>一模一樣</b>的班級、座號、姓名，進度就會自動回來。</div><button class="go" onclick="login()">開始練習</button></div></div>
 <script>
-const API='https://script.google.com/macros/s/AKfycbyun8WAI6ICJYml2WoKwvx2nVwFLSo7KhPeiNObTEzWOFOCNg7tsI3gg_J6njd2hQzw/exec';            // ← 貼上 Apps Script 網頁應用程式網址（結尾 /exec）
+const API='hhttps://script.google.com/macros/s/AKfycbyun8WAI6ICJYml2WoKwvx2nVwFLSo7KhPeiNObTEzWOFOCNg7tsI3gg_J6njd2hQzw/exec';            // ← 貼上 Apps Script 網頁應用程式網址（結尾 /exec）
 const PARAM=new URLSearchParams(location.search).get('letter');  // 網址 ?letter=B 會指定字母（= 試算表工作表名稱）
 const LETTER=(PARAM||'B').trim();                                 // 沒帶參數時預設 B
 const LETTERS='ABCDEFGHIJKLMNOPQRSTUVWYZ'.split('');
@@ -121,8 +121,15 @@ async function loadWords(){let w=null;
  if(!w)w=ls.get('vm:w:'+L,null);
  if(!w)w=DEMO;
  W=w.map(x=>({id:String(x.id),o:x.o?String(x.o):'',w:String(x.w),p:x.p||'',d:String(x.d),s:x.s||'',sc:x.sc||'',u:x.u||'',c:x.c||''}));W.forEach(x=>x.cz=blank(x))}
+async function pullProgress(){ // 換裝置／清除瀏覽器資料後，從雲端作答紀錄還原已掌握的單字
+ if(!API||!navigator.onLine)return;const k='vm:pull:'+user.id,last=ls.get(k,0);
+ if(S&&Date.now()-last<600000&&Object.keys(NM).some(m=>S[m]&&S[m].m.length))return; // 本機已有進度且 10 分鐘內拉過就略過
+ try{await sync();const ac=new AbortController(),tk=setTimeout(()=>ac.abort(),8000);
+  const j=await(await fetch(API+'?action=progress&cls='+encodeURIComponent(user.cls)+'&seat='+encodeURIComponent(user.seat)+'&name='+encodeURIComponent(user.name),{signal:ac.signal})).json();clearTimeout(tk);
+  if(!j.ok)return;let add=0;Object.keys(NM).forEach(m=>{(j.m[m]||[]).forEach(i=>{if(!S[m].m.includes(i)){S[m].m.push(i);add++}})});
+  ls.set(k,Date.now());if(add)$('sy').textContent='☁️ 已從雲端還原 '+add+' 筆進度'}catch(e){}}
 async function init(){$('who').textContent='👤 '+user.name+(isAll()?'　🎲 全字母隨機挑戰':'');if(!PARAM){home();return}$('hm').href=location.pathname;$('hm').style.display='inline-block';await loadWords();
- S=ls.get(key(),null)||defS();Object.keys(NM).forEach(m=>{S[m]=S[m]||{m:[],q:[],cur:null}});migrate();remapIds();save();go(tab);sync()}
+ S=ls.get(key(),null)||defS();Object.keys(NM).forEach(m=>{S[m]=S[m]||{m:[],q:[],cur:null}});migrate();await pullProgress();remapIds();save();go(tab);sync()}
 function go(t){tab=t;clearInterval(timer);speechSynthesis&&speechSynthesis.cancel();
  $('tabs').innerHTML=TABS.map(x=>`<button class="tb ${x[0]===t?'on':''}" onclick="go('${x[0]}')">${x[1]}</button>`).join('');
  ({study:vStudy,choice:()=>vGame('choice'),cloze:()=>vGame('cloze'),spell:()=>vGame('spell'),match:vMatch,report:vReport,teacher:vTeacher})[t]()}
