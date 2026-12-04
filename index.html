@@ -202,10 +202,21 @@ tr:last-child td{border-bottom:0}.tr:hover,.tr.sel{background:var(--brand-soft)}
 [data-theme=macaron] h1{background:linear-gradient(90deg,#3a9bd0,#e0638f,#d99a1e);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 [data-theme=macaron] .stu-hint{background:#f4f4f4;color:#2d3436}
 [data-theme=night] .fc{border-color:#ffffff14}[data-theme=night] .cw{color:#f3f6ff}[data-theme=night] .wb{background-color:#f8fafc}
+.bg{color:#1f2937}.wc.bad .sl,.wc.bad{color:#7f1d1d}
 [data-theme=night] .lp-brand .logo{color:#fff}[data-theme=night] .ov>.lgn{border-color:#27314a}
 @media(max-width:760px){.ov{padding:10px}.ov>.lgn{grid-template-columns:1fr;border-radius:22px}.lp{padding:58px 22px 20px;gap:10px}.lp h2{font-size:1.35rem}.lp ul,.lp-deco{display:none}.lf{padding:24px 22px 26px}.ov .tpk{top:10px;right:10px}.ov .tpk>button{background:rgba(255,255,255,.88);color:#1e293b}}
 @media(max-width:600px){#main{padding:14px;border-radius:18px}.wrap{padding:12px 10px 0}.brand small{display:none}.tabs .tb{padding:9px 11px}.hero h2{font-size:1.25rem}.top-in{padding:8px 12px}.tpk .menu{position:fixed;left:10px;right:10px;top:64px;width:auto}}
 
+.lvb{border:1px solid var(--line);background:var(--card);color:var(--brand-ink);border-radius:999px;padding:1px 9px;font:600 .66rem 'Noto Sans TC',sans-serif;cursor:pointer;vertical-align:middle;margin-left:4px}.lvb:hover{background:var(--brand-soft)}
+.lvm{position:fixed;inset:0;z-index:60;background:rgba(12,17,29,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:grid;place-items:center;padding:14px;overflow:auto}
+.lvbox{position:relative;width:min(31rem,100%);background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 40px 80px -30px var(--sh)}
+.lvbox h3{margin:0 0 6px;font:700 1.2rem 'Noto Sans TC',sans-serif;color:var(--ink)}.lvs{margin:0 0 12px;color:var(--mut);font-size:.82rem;line-height:1.65}.lvs b{color:var(--brand-ink)}
+.lvx{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--mut);cursor:pointer;font-size:.85rem}
+.lvl{display:grid;gap:7px}.lvr{display:grid;grid-template-columns:3.4rem 1fr auto 4.4rem;gap:8px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.lvr.cur{border-color:var(--brand2);background:var(--brand-soft);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}.lvr.done{opacity:.8}
+.lvn{font:700 .9rem Poppins,sans-serif;color:var(--brand-ink)}.lvt b{display:block;font-size:.9rem;color:var(--ink)}.lvt small{display:block;color:var(--mut);font-size:.68rem;line-height:1.4;margin-top:1px}
+.lvq{font-size:.74rem;color:var(--tx);font-weight:600;text-align:right}.lvk{font-size:.72rem;color:var(--mut);text-align:center;font-weight:700}.lvr.cur .lvk{color:var(--brand-ink)}.lvr.done .lvk{color:var(--ok)}
+@media(max-width:480px){.lvr{grid-template-columns:3rem 1fr 3.6rem;}.lvq{grid-column:2;text-align:left;margin-top:-4px}.lvk{grid-row:1;grid-column:3}}
 /* 手機底部導覽列 */
 .bnav,.bmore{display:none}
 .ach{border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:0 0 18px;background:linear-gradient(180deg,var(--soft),var(--card));display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px 20px;align-items:center}
@@ -232,7 +243,7 @@ tr:last-child td{border-bottom:0}.tr:hover,.tr.sel{background:var(--brand-soft)}
 }
 </style></head><body>
 <header class="top"><div class="top-in"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 7.4a1.3 1.3 0 0 1 2.1-.9L8 9l3.1-5.1a1 1 0 0 1 1.8 0L16 9l3.3-2.5a1.3 1.3 0 0 1 2.1.9L19.6 17H4.4z"/><rect x="4.4" y="18.6" width="15.2" height="2.4" rx="1.2"/></svg></span><div><h1>Vocabulary Master</h1><small>國中英語單字王 · 訓練系統</small></div></div><div class="hd"><div class="tpk" data-pk></div><span>字母 <select id="ls"></select></span><span id="who"></span><span class="fz">字體 <button onclick="setFz(100)" data-z="100">小</button><button onclick="setFz(125)" data-z="125">中</button><button onclick="setFz(150)" data-z="150">大</button></span><button class="tb" style="min-height:30px;padding:3px 10px" onclick="relogin()">換人</button><a id="hm" class="tb" style="display:none;text-decoration:none;min-height:30px;padding:4px 10px;color:var(--tx)">字母選單</a><span id="sy"></span></div></div></header>
-<div class="wrap"><div class="tabs" id="tabs"></div><div id="main"></div><div class="foot">版本 2026-12-04 i</div></div>
+<div class="wrap"><div class="tabs" id="tabs"></div><div id="main"></div><div class="foot">版本 2026-12-05 c</div></div>
 <div class="bmore" id="bmore"></div><nav class="bnav" id="bnav"></nav>
 <div class="ov" id="ov"><div class="lgn"><div class="tpk" data-pk></div>
 <aside class="lp"><div class="lp-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 7.4a1.3 1.3 0 0 1 2.1-.9L8 9l3.1-5.1a1 1 0 0 1 1.8 0L16 9l3.3-2.5a1.3 1.3 0 0 1 2.1.9L19.6 17H4.4z"/><rect x="4.4" y="18.6" width="15.2" height="2.4" rx="1.2"/></svg></span>Vocabulary Master</div>
@@ -571,13 +582,18 @@ function home(){$('tabs').innerHTML='';$('bnav').innerHTML='';$('bmore').innerHT
 const todayS=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const actKey=()=>'vm:act:'+user.id;
 function actAdd(){const a=ls.get(actKey(),{}),d=todayS();a[d]=(a[d]||0)+1;const o={};Object.keys(a).sort().slice(-60).forEach(k=>o[k]=a[k]);ls.set(actKey(),o)}
-const LEVELS=[[0,'單字新手'],[20,'單字學徒'],[80,'單字探險家'],[200,'單字達人'],[500,'單字高手'],[1000,'單字王']];
+const LEVELS=[[0,'單字新手','剛出發！每個單字都是新朋友'],[100,'單字學徒','開始認得一些字了，繼續加油'],[400,'單字探險家','勇敢探索更多字母和單字'],[900,'單字達人','單字量大增，越練越順'],[1500,'單字高手','離單字王只差一步，很強了！'],[2100,'單字王','最高等級！你就是單字王 👑']];
+let ACHN=0;
+function showLv(){let li=0;LEVELS.forEach((l,i)=>{if(ACHN>=l[0])li=i});
+ const d=document.createElement('div');d.className='lvm';d.onclick=e=>{if(e.target===d||e.target.closest('.lvx'))d.remove()};
+ d.innerHTML=`<div class="lvbox"><button class="lvx" aria-label="關閉">✕</button><h3>等級說明</h3><p class="lvs">每掌握一個新單字就會累積經驗。<b>在任何一種練習（選擇、克漏字、配對、拼字）答對過的單字</b>都算，同一個單字只算一次。你目前已掌握 <b>${ACHN}</b> 個單字。</p><div class="lvl">${LEVELS.map((l,i)=>`<div class="lvr ${i===li?'cur':''} ${i<li?'done':''}"><span class="lvn">Lv.${i+1}</span><span class="lvt"><b>${l[1]}</b><small>${l[2]}</small></span><span class="lvq">${l[0]?l[0].toLocaleString()+' 個以上':'從這裡開始'}</span><span class="lvk">${i<li?'✓':i===li?'你在這裡':'🔒'}</span></div>`).join('')}</div><p class="lvs" style="margin-top:12px">全部字彙共約 2,600 個，掌握 2,100 個（約八成）就能成為單字王。慢慢練，一定會升級！</p></div>`;
+ document.body.appendChild(d)}
 function achHTML(){const a=ls.get(actKey(),{}),st=ls.get(key(),null),set=new Set();
  if(st)Object.keys(NM).forEach(m=>st[m]&&(st[m].m||[]).forEach(i=>set.add(i)));
- const n=set.size,today=a[todayS()]||0;let streak=0;const d=new Date();if(!(a[todayS(d)]>0))d.setDate(d.getDate()-1);while(a[todayS(d)]>0){streak++;d.setDate(d.getDate()-1)}
+ const n=set.size,today=a[todayS()]||0;ACHN=n;let streak=0;const d=new Date();if(!(a[todayS(d)]>0))d.setDate(d.getDate()-1);while(a[todayS(d)]>0){streak++;d.setDate(d.getDate()-1)}
  const week=[],t0=new Date(),sun=new Date();sun.setDate(t0.getDate()-t0.getDay());for(let i=0;i<7;i++){const x=new Date(sun);x.setDate(sun.getDate()+i);week.push(['日一二三四五六'[i],a[todayS(x)]||0,i===t0.getDay()?'now':x>t0?'fut':''])}
  let li=0;LEVELS.forEach((l,i)=>{if(n>=l[0])li=i});const cur=LEVELS[li],nx=LEVELS[li+1],pct=nx?Math.round((n-cur[0])/(nx[0]-cur[0])*100):100,mx=Math.max(1,...week.map(w=>w[1]));
- return `<div class="al"><div class="lv">Lv.${li+1}</div><div class="am"><b>${cur[1]}</b><small>${nx?'再掌握 '+(nx[0]-n)+' 個單字，升級「'+nx[1]+'」':'已達最高等級，你就是單字王！'}</small><div class="bt"><div class="bf" style="width:${pct}%;background:var(--brand)"></div></div></div></div>
+ return `<div class="al"><div class="lv">Lv.${li+1}</div><div class="am"><b>${cur[1]} <button type="button" class="lvb" onclick="showLv()">等級說明</button></b><small>${nx?'再掌握 '+(nx[0]-n)+' 個單字，升級「'+nx[1]+'」':'已達最高等級，你就是單字王！'}</small><div class="bt"><div class="bf" style="width:${pct}%;background:var(--brand)"></div></div></div></div>
  <div class="as"><div><b>${streak}</b><small>連續練習天</small></div><div><b>${today}</b><small>今日作答題</small></div><div><b>${n}</b><small>已掌握單字</small></div></div>
  <div class="aw">${week.map(w=>`<div class="${w[2]}"><i class="${w[1]?'on':''}" style="height:${Math.max(6,Math.round(w[1]/mx*100))}%"></i><span>${w[0]}</span></div>`).join('')}</div>`}
 async function pullHome(){S=ls.get(key(),null)||defS();Object.keys(NM).forEach(m=>{S[m]=S[m]||{m:[],q:[],cur:null}});await pullProgress(1);save();const e=$('ach');if(e)e.innerHTML=achHTML()}
