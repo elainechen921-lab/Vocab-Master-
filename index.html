@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:.85rem;margin:8px 0}th,td{bo
 .lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.5rem,1fr));gap:10px}.lb{display:flex;align-items:center;justify-content:center;height:4.5rem;border-radius:14px;font:700 1.6rem Poppins,sans-serif;color:var(--tx);text-decoration:none;box-shadow:0 2px 6px #0002}
 @media(max-width:600px){.rb{grid-template-columns:1fr}.og,.rg{grid-template-columns:1fr}.mg{grid-template-columns:repeat(2,1fr)}.bx{width:2.3rem;height:2.8rem;font-size:1.3rem}}
 </style></head><body>
-<h1>Vocabulary Master</h1><div style="text-align:center;font-size:.7rem;color:#999;margin-top:-6px">版本 2026-12-04 c</div>
+<h1>Vocabulary Master</h1><div style="text-align:center;font-size:.7rem;color:#999;margin-top:-6px">版本 2026-12-04 d</div>
 <div class="hd"><span>字母 <select id="ls"></select></span><span id="who"></span><span class="fz">字體 <button onclick="setFz(100)" data-z="100">小</button><button onclick="setFz(125)" data-z="125">中</button><button onclick="setFz(150)" data-z="150">大</button></span><button class="tb" style="min-height:30px;padding:3px 10px" onclick="relogin()">換人</button><a id="hm" class="tb" style="display:none;text-decoration:none;min-height:30px;padding:4px 10px;color:var(--tx)">🏠 字母選單</a><span id="sy"></span></div>
 <div class="tabs" id="tabs"></div><div id="main"></div>
 <div class="ov" id="ov"><div><b style="font:700 1.2rem Poppins">請輸入你的資料</b>
@@ -127,13 +127,13 @@ async function loadWords(){let w=null;
  if(!w&&!API)w=DEMO;  // 沒設定後台網址時才用示範資料；有設定卻讀不到，絕不拿示範單字冒充
  if(!w){W=[];LOADERR=1;return}LOADERR=0;
  W=w.map(x=>({id:String(x.id),o:x.o?String(x.o):'',w:String(x.w),p:x.p||'',d:String(x.d),s:x.s||'',sc:x.sc||'',u:x.u||'',c:x.c||''}));W.forEach(x=>x.cz=blank(x))}
-async function pullProgress(){ // 換裝置／清除瀏覽器資料後，從雲端作答紀錄還原已掌握的單字
+async function pullProgress(quiet){ // 換裝置／清除瀏覽器資料後，從雲端作答紀錄還原已掌握的單字
  if(!API||!navigator.onLine)return;const k='vm:pull:'+user.id,last=ls.get(k,0);
- if(S&&Date.now()-last<600000&&Object.keys(NM).some(m=>S[m]&&S[m].m.length))return; // 本機已有進度且 10 分鐘內拉過就略過
+ if(Date.now()-last<8000)return; // 避免短時間重複查詢
  try{await sync();const ac=new AbortController(),tk=setTimeout(()=>ac.abort(),8000);
   const j=await(await fetch(API+'?action=progress&cls='+encodeURIComponent(user.cls)+'&seat='+encodeURIComponent(user.seat)+'&name='+encodeURIComponent(user.name),{signal:ac.signal})).json();clearTimeout(tk);
   if(!j.ok)return;let add=0;Object.keys(NM).forEach(m=>{(j.m[m]||[]).forEach(i=>{if(!S[m].m.includes(i)){S[m].m.push(i);add++}})});
-  ls.set(k,Date.now());if(add)$('sy').textContent='☁️ 已從雲端還原 '+add+' 筆進度'}catch(e){}}
+  ls.set(k,Date.now());if(add&&!quiet)$('sy').textContent='☁️ 已從雲端還原 '+add+' 筆進度'}catch(e){}}
 async function init(){$('who').textContent='👤 '+user.name+(isAll()?'　🎲 全字母隨機挑戰':'');if(!PARAM){home();return}$('hm').href=location.pathname;$('hm').style.display='inline-block';await loadWords();
  if(LOADERR){$('tabs').innerHTML='';$('main').innerHTML='<div style="text-align:center;padding:20px"><h3>⚠️ 讀不到字母 '+esc(L)+' 的單字</h3><p>可能是網路不穩，或試算表裡沒有名為「'+esc(L)+'」的工作表（或該表 A1 不是「流水號」）。</p><p style="color:#c62828;font-size:.85rem">'+esc(LOADWHY)+'</p><button class="go" onclick="location.reload()">🔄 重新載入</button></div>';return}
  S=ls.get(key(),null)||defS();Object.keys(NM).forEach(m=>{S[m]=S[m]||{m:[],q:[],cur:null}});migrate();await pullProgress();remapIds();save();go(tab);sync()}
@@ -150,9 +150,10 @@ async function sync(){const n=()=>ls.get('vmq',[]).length;
  if(!navigator.onLine){show('📴 離線中，'+n()+' 筆待上傳');return}
  if(syncing||!n()){if(!n())show('☁️ 已同步');return}
  syncing=true;const batch=ls.get('vmq',[]).slice(0,200);
- try{const j=await(await fetch(API,{method:'POST',body:JSON.stringify({records:batch})})).json();
+ try{const j=await(await fetch(API,{method:'POST',keepalive:true,body:JSON.stringify({records:batch})})).json();
   if(j.ok){const sent=new Set(batch.map(x=>x.u));ls.set('vmq',ls.get('vmq',[]).filter(x=>!sent.has(x.u)))}}catch(e){}
  syncing=false;show(n()?'⏳ '+n()+' 筆待上傳':'☁️ 已同步');if(n()&&navigator.onLine&&!syncing)setTimeout(sync,5000)}
+document.addEventListener('visibilitychange',async()=>{if(document.hidden){sync();return}if(user&&S&&Object.keys(NM).every(m=>S[m])&&PARAM&&!LOADERR){await pullProgress(1);save()}});
 addEventListener('online',sync);addEventListener('offline',sync);setInterval(sync,30000);
 
 /* ---------- 進度條 ---------- */
