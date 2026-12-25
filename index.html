@@ -288,7 +288,7 @@ tr:last-child td{border-bottom:0}.tr:hover,.tr.sel{background:var(--brand-soft)}
 @media print{#tabs,#bnav,#bmore,.noprint,.top,.foot,.tc{display:none!important}#main{box-shadow:none!important;border:0!important}.pn,.kp>div,.sr-hero{break-inside:avoid}}
 </style></head><body>
 <header class="top"><div class="top-in"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 7.4a1.3 1.3 0 0 1 2.1-.9L8 9l3.1-5.1a1 1 0 0 1 1.8 0L16 9l3.3-2.5a1.3 1.3 0 0 1 2.1.9L19.6 17H4.4z"/><rect x="4.4" y="18.6" width="15.2" height="2.4" rx="1.2"/></svg></span><div><h1>Vocabulary Master</h1><small>國中英語單字王 · 訓練系統</small></div></div><div class="hd"><div class="tpk" data-pk></div><span>字母 <select id="ls"></select></span><span id="who"></span><span class="fz">字體 <button onclick="setFz(100)" data-z="100">小</button><button onclick="setFz(125)" data-z="125">中</button><button onclick="setFz(150)" data-z="150">大</button></span><button class="tb" style="min-height:30px;padding:3px 10px" onclick="relogin()">換人</button><a id="hm" class="tb" style="display:none;text-decoration:none;min-height:30px;padding:4px 10px;color:var(--tx)">字母選單</a><span id="sy"></span></div></div></header>
-<div class="wrap"><div class="tabs" id="tabs"></div><div id="main"></div><div class="foot">版本 2026-12-23 a</div></div>
+<div class="wrap"><div class="tabs" id="tabs"></div><div id="main"></div><div class="foot">版本 2026-12-25 a</div></div>
 <div class="bmore" id="bmore"></div><nav class="bnav" id="bnav"></nav>
 <div class="ov" id="ov"><div class="lgn"><div class="tpk" data-pk></div>
 <aside class="lp"><div class="lp-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 7.4a1.3 1.3 0 0 1 2.1-.9L8 9l3.1-5.1a1 1 0 0 1 1.8 0L16 9l3.3-2.5a1.3 1.3 0 0 1 2.1.9L19.6 17H4.4z"/><rect x="4.4" y="18.6" width="15.2" height="2.4" rx="1.2"/></svg></span>Vocabulary Master</div>
@@ -349,7 +349,14 @@ const pool=m=>W.filter(x=>m!=='cloze'||x.cz).map(x=>x.id);
 const blank=x=>{if(!x.s)return null;const re=new RegExp('(?<![A-Za-z])'+x.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?![A-Za-z])','gi');return re.test(x.s)?x.s.replace(re,'_____'):null};
 
 /* ---------- 登入 / 載入 ---------- */
-function login(){const c=$('lc').value.trim(),t=$('lt').value.trim(),n=$('ln').value.trim();if(!c||!t||!n){const e=$('lerr');e.textContent='三個欄位都要填喔！';[$('lc'),$('lt'),$('ln')].find(i=>!i.value.trim()).focus();return}$('lerr').textContent='';
+const nfk=v=>String(v||'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
+const cleanName=v=>{const s=nfk(v);return /[\u3400-\u9FFF]/.test(s)?s.replace(/\s+/g,''):s.replace(/\s+/g,' ')};
+const cleanNo=v=>{const s=nfk(v).replace(/\s+/g,'');return /^\d+$/.test(s)?String(Number(s)):s};
+function login(){const c=cleanNo($('lc').value),t=cleanNo($('lt').value),n=cleanName($('ln').value);if(!c||!t||!n){const e=$('lerr');e.textContent='三個欄位都要填喔！';[$('lc'),$('lt'),$('ln')].find(i=>!i.value.trim()).focus();return}
+ const bad=(i,m)=>{$('lerr').textContent=m;$(i).focus()};
+ if(!/^[1-9]\d{2}$/.test(c)){bad('lc','班級請填 3 個數字，例如 905');return}
+ if(!/^[1-9]\d?$/.test(t)){bad('lt','座號請填 1～99 的數字，例如 5');return}
+ $('lerr').textContent='';
  user={cls:c,seat:t,name:n,id:c+'-'+t+'-'+n};ls.set('vm:user',user);$('ov').style.display='none';init()}
 function relogin(){$('ov').style.display='flex';setTimeout(()=>$('lc').focus(),50)}
 ['lc','lt','ln'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
