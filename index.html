@@ -288,7 +288,7 @@ tr:last-child td{border-bottom:0}.tr:hover,.tr.sel{background:var(--brand-soft)}
 @media print{#tabs,#bnav,#bmore,.noprint,.top,.foot,.tc{display:none!important}#main{box-shadow:none!important;border:0!important}.pn,.kp>div,.sr-hero{break-inside:avoid}}
 </style></head><body>
 <header class="top"><div class="top-in"><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 7.4a1.3 1.3 0 0 1 2.1-.9L8 9l3.1-5.1a1 1 0 0 1 1.8 0L16 9l3.3-2.5a1.3 1.3 0 0 1 2.1.9L19.6 17H4.4z"/><rect x="4.4" y="18.6" width="15.2" height="2.4" rx="1.2"/></svg></span><div><h1>Vocabulary Master</h1><small>國中英語單字王 · 訓練系統</small></div></div><div class="hd"><div class="tpk" data-pk></div><span>字母 <select id="ls"></select></span><span id="who"></span><span class="fz">字體 <button onclick="setFz(100)" data-z="100">小</button><button onclick="setFz(125)" data-z="125">中</button><button onclick="setFz(150)" data-z="150">大</button></span><button class="tb" style="min-height:30px;padding:3px 10px" onclick="relogin()">換人</button><a id="hm" class="tb" style="display:none;text-decoration:none;min-height:30px;padding:4px 10px;color:var(--tx)">字母選單</a><span id="sy"></span></div></div></header>
-<div class="wrap"><div class="tabs" id="tabs"></div><div id="main"></div><div class="foot">版本 2026-12-25 a</div></div>
+<div class="wrap"><div class="tabs" id="tabs"></div><div id="main"></div><div class="foot">版本 2026-12-25 c</div></div>
 <div class="bmore" id="bmore"></div><nav class="bnav" id="bnav"></nav>
 <div class="ov" id="ov"><div class="lgn"><div class="tpk" data-pk></div>
 <aside class="lp"><div class="lp-brand"><span class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.6 7.4a1.3 1.3 0 0 1 2.1-.9L8 9l3.1-5.1a1 1 0 0 1 1.8 0L16 9l3.3-2.5a1.3 1.3 0 0 1 2.1.9L19.6 17H4.4z"/><rect x="4.4" y="18.6" width="15.2" height="2.4" rx="1.2"/></svg></span>Vocabulary Master</div>
@@ -298,12 +298,14 @@ tr:last-child td{border-bottom:0}.tr:hover,.tr.sel{background:var(--brand-soft)}
 <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></i>個人化學習報告，掌握每個字母的熟練度</li>
 <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a6 6 0 0 0-11.5-2A4.5 4.5 0 0 0 7 17h10.5a3.5 3.5 0 0 0 .5-7z"/></svg></i>進度雲端保存，換手機、電腦也能接著練</li></ul>
 <div class="lp-deco">A–Z</div></aside>
-<section class="lf"><h3>歡迎回來</h3><p class="sub">輸入班級、座號與姓名，就能開始練習</p>
-<div class="row"><div class="f"><label for="lc">班級</label><input id="lc" placeholder="例如 801" autocomplete="off" inputmode="numeric"></div><div class="f"><label for="lt">座號</label><input id="lt" placeholder="例如 5" inputmode="numeric" autocomplete="off"></div></div>
-<div class="f"><label for="ln">姓名</label><input id="ln" placeholder="請輸入你的姓名" autocomplete="off"></div>
-<div id="lerr"></div>
-<button class="go" onclick="login()">開始練習　→</button>
-<div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>換裝置時，請輸入<b>一模一樣</b>的班級、座號、姓名，進度就會自動回來。</span></div>
+<section class="lf"><div id="lform"><h3>歡迎回來</h3><p class="sub">輸入學號和老師給的 4 位數密碼</p>
+<div class="f"><label for="lid">學號</label><input id="lid" placeholder="例如 3101" autocomplete="username" autocapitalize="characters" maxlength="12"></div>
+<div class="f"><label for="lpw">密碼</label><input id="lpw" type="password" placeholder="4 位數字" inputmode="numeric" autocomplete="current-password" maxlength="8"></div>
+<div id="lerr" role="alert"></div>
+<button class="go" id="lgo" onclick="login()">登入　→</button>
+<div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>換手機或電腦時，用<b>同一組學號和密碼</b>登入，進度就會自動回來。忘記密碼請找老師。</span></div></div>
+<div id="lconf" style="display:none"><h3>這是你嗎？</h3><p class="sub">確認後就會開始記錄你的練習</p><div class="pn" style="text-align:center"><div id="lwho" style="font-size:1.05rem;color:var(--mut)"></div><b id="lname" style="font-size:1.7rem;color:var(--ink)"></b></div>
+<button class="go" id="lyes" onclick="loginOk()">對，開始練習　→</button><p style="text-align:center;margin:12px 0 0"><button class="go2" onclick="loginNo()">不是我，重新輸入</button></p></div>
 </section></div></div>
 <script>
 const API='https://script.google.com/macros/s/AKfycbyun8WAI6ICJYml2WoKwvx2nVwFLSo7KhPeiNObTEzWOFOCNg7tsI3gg_J6njd2hQzw/exec';            // ← 貼上 Apps Script 網頁應用程式網址（結尾 /exec）
@@ -334,7 +336,7 @@ const key=()=>'vm:'+user.id+':all';
 const ALL='ALL',isAll=()=>L===ALL;
 const lt=id=>String(id).includes('~')?String(id).split('~')[0]:String(id).replace(/\d+$/,'');
 function remapIds(){ // 舊編號（A50）→ 新編號（A~xxxx）
- const mp={};W.forEach(x=>{if(x.o&&x.o!==x.id)mp[x.o]=x.id});
+ const mp=ls.get('vm:idmap',{});let ch=0;W.forEach(x=>{if(x.o&&x.o!==x.id&&mp[x.o]!==x.id){mp[x.o]=x.id;ch=1}});if(ch)ls.set('vm:idmap',mp);
  Object.keys(NM).forEach(m=>{const s=S[m],M=new Set();
   s.m.forEach(i=>M.add(mp[i]||i));s.m=[...M];
   s.q.forEach(q=>{if(mp[q.id])q.id=mp[q.id]});if(s.cur!=null&&mp[s.cur])s.cur=mp[s.cur]})}
@@ -352,14 +354,27 @@ const blank=x=>{if(!x.s)return null;const re=new RegExp('(?<![A-Za-z])'+x.w.repl
 const nfk=v=>String(v||'').normalize('NFKC').replace(/[\u200B-\u200D\uFEFF]/g,'').trim();
 const cleanName=v=>{const s=nfk(v);return /[\u3400-\u9FFF]/.test(s)?s.replace(/\s+/g,''):s.replace(/\s+/g,' ')};
 const cleanNo=v=>{const s=nfk(v).replace(/\s+/g,'');return /^\d+$/.test(s)?String(Number(s)):s};
-function login(){const c=cleanNo($('lc').value),t=cleanNo($('lt').value),n=cleanName($('ln').value);if(!c||!t||!n){const e=$('lerr');e.textContent='三個欄位都要填喔！';[$('lc'),$('lt'),$('ln')].find(i=>!i.value.trim()).focus();return}
- const bad=(i,m)=>{$('lerr').textContent=m;$(i).focus()};
- if(!/^[1-9]\d{2}$/.test(c)){bad('lc','班級請填 3 個數字，例如 905');return}
- if(!/^[1-9]\d?$/.test(t)){bad('lt','座號請填 1～99 的數字，例如 5');return}
- $('lerr').textContent='';
- user={cls:c,seat:t,name:n,id:c+'-'+t+'-'+n};ls.set('vm:user',user);$('ov').style.display='none';init()}
-function relogin(){$('ov').style.display='flex';setTimeout(()=>$('lc').focus(),50)}
-['lc','lt','ln'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
+const UK='vm:user2';let PEND=null;   // 學號登入的使用者另外存，不影響舊版
+async function post(body,signal){return await(await fetch(API,{method:'POST',body:JSON.stringify(body),signal})).json()}
+async function login(){const id=nfk($('lid').value).replace(/\s+/g,'').toUpperCase(),pw=nfk($('lpw').value),E=m=>{$('lerr').textContent=m};
+ if($('lgo').disabled)return;
+ if(!id){E('請輸入學號');$('lid').focus();return}if(!pw){E('請輸入密碼');$('lpw').focus();return}
+ if(!navigator.onLine){E('目前沒有網路，第一次登入需要連線');return}
+ E('');$('lgo').disabled=true;$('lgo').textContent='登入中…';let j=null;
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),20000);
+ try{j=await post({action:'login',id,pw},ac.signal)}catch(e){}clearTimeout(tm);
+ $('lgo').disabled=false;$('lgo').textContent='登入　→';
+ if(!j){E('連不上伺服器，請稍後再試');return}
+ if(!j.ok){E(j.msg||'登入失敗');$('lpw').value='';$('lpw').focus();return}
+ if(!j.tk){E('後台還沒更新，請老師重新部署 Code.gs');return}
+ PEND=j;$('lwho').textContent=j.cls+' 班 '+j.seat+' 號';$('lname').textContent=j.name;$('lform').style.display='none';$('lconf').style.display='';$('lyes').focus()}
+function loginNo(){PEND=null;$('lconf').style.display='none';$('lform').style.display='';$('lid').value='';$('lpw').value='';$('lid').focus()}
+function loginOk(){const j=PEND;if(!j)return;const u={id:j.id,cls:j.cls,seat:j.seat,name:j.name,tk:j.tk};
+ ls.set(UK,u);location.reload()}
+function relogin(m){PEND=null;$('lconf').style.display='none';$('lform').style.display='';$('lpw').value='';$('lerr').textContent=m||'';$('ov').style.display='flex';setTimeout(()=>$('lid').focus(),50)}
+function meUpd(j){if(j&&j.relogin){try{localStorage.removeItem(UK)}catch(e){}relogin(j.msg);return}
+ if(j&&j.me&&(j.me.cls!==user.cls||j.me.seat!==user.seat||j.me.name!==user.name)){Object.assign(user,j.me);ls.set(UK,user)}}
+['lid','lpw'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')login()}));
 let LOADERR=0,LOADWHY='';
 async function loadWords(){let w=null;
  LOADWHY='';
@@ -375,8 +390,11 @@ async function pullProgress(quiet){ // 換裝置／清除瀏覽器資料後，�
  if(!API||!navigator.onLine)return;const k='vm:pull:'+user.id,last=ls.get(k,0);
  if(Date.now()-last<8000)return; // 避免短時間重複查詢
  try{await sync();const ac=new AbortController(),tk=setTimeout(()=>ac.abort(),8000);
-  const j=await(await fetch(API+'?action=progress&cls='+encodeURIComponent(user.cls)+'&seat='+encodeURIComponent(user.seat)+'&name='+encodeURIComponent(user.name),{signal:ac.signal})).json();clearTimeout(tk);
-  if(!j.ok)return;let add=0;Object.keys(NM).forEach(m=>{(j.m[m]||[]).forEach(i=>{if(!S[m].m.includes(i)){S[m].m.push(i);add++}})});
+  const bf={};Object.keys(NM).forEach(m=>bf[m]=new Set(S[m].m));
+  const j=await post({action:'progress',tk:user.tk},ac.signal);clearTimeout(tk);meUpd(j);
+  if(!j.ok)return;let add=0;const mine=ls.get('vmq',[]).filter(x=>x.ok&&String(x.u).startsWith(user.id+'|'));
+  Object.keys(NM).forEach(m=>{const N=new Set(j.m[m]||[]);S[m].m.forEach(i=>{if(!bf[m].has(i))N.add(i)});mine.forEach(x=>{if(x.mode===m)N.add(x.wid)});
+   N.forEach(i=>{if(!bf[m].has(i))add++});S[m].m=[...N]});remapIds();save();
   if(j.days){const a=ls.get(actKey(),{});Object.keys(j.days).forEach(d=>{a[d]=Math.max(a[d]||0,j.days[d])});ls.set(actKey(),a)}
   ls.set(k,Date.now());if(add&&!quiet)$('sy').textContent='☁️ 已從雲端還原 '+add+' 筆進度'}catch(e){}}
 async function init(){$('who').textContent=user.name+(isAll()?'　· 全字母隨機挑戰':'');if(!PARAM){home();return}$('hm').href=location.pathname;$('hm').style.display='inline-block';await loadWords();
@@ -394,7 +412,7 @@ function go(t){tab=t;clearInterval(timer);speechSynthesis&&speechSynthesis.cance
  ({study:vStudy,choice:()=>vGame('choice'),cloze:()=>vGame('cloze'),spell:()=>vGame('spell'),match:vMatch,quest:vQuest,report:vReport,teacher:vTeacher})[t]()}
 
 /* ---------- 離線紀錄與同步 ---------- */
-function rec(m,w,ok){const q=ls.get('vmq',[]),r={u:user.id+'|'+Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),cls:user.cls,seat:user.seat,name:user.name,letter:lt(w.id),mode:m,wid:w.id,word:w.w,ok:ok?1:0};q.push(r);ls.set('vmq',q);logAdd(r);actAdd();sync()}
+function rec(m,w,ok){const q=ls.get('vmq',[]),r={u:user.id+'|'+Date.now()+Math.random().toString(36).slice(2,6),t:Date.now(),cls:user.cls,seat:user.seat,name:user.name,tk:user.tk,letter:lt(w.id),mode:m,wid:w.id,word:w.w,ok:ok?1:0};q.push(r);ls.set('vmq',q);logAdd(r);actAdd();sync()}
 let syncing=false;
 async function sync(){const n=()=>ls.get('vmq',[]).length;
  const show=t=>{$('sy').textContent=t};
@@ -600,7 +618,7 @@ async function myRecs(localOnly){
  if(!localOnly&&API&&navigator.onLine){
   if(MINE.rows&&Date.now()-MINE.t<60000)srv=MINE.rows;
   else try{await sync();const ac=new AbortController(),tk=setTimeout(()=>ac.abort(),12000);
-   const j=await(await fetch(API+'?action=mine&cls='+encodeURIComponent(user.cls)+'&seat='+encodeURIComponent(user.seat)+'&name='+encodeURIComponent(user.name),{signal:ac.signal})).json();clearTimeout(tk);
+   const j=await post({action:'mine',tk:user.tk},ac.signal);clearTimeout(tk);meUpd(j);
    if(j.ok&&Array.isArray(j.records)){srv=j.records;MINE={t:Date.now(),rows:srv}}}catch(e){}}
  else if(localOnly&&MINE.rows)srv=MINE.rows;
  const seen=new Set(),out=[];srv.concat(loc).forEach(r=>{const k=r.u||(r.t+'|'+r.wid+'|'+r.mode);if(seen.has(k))return;seen.add(k);out.push(r)});
@@ -753,21 +771,25 @@ function qEnd(){QS.active=0;const R=QS.res,n=R.length,c=R.filter(r=>r.ok).length
 function qRetry(){let ids=QS.bad.slice();if(ids.length<3)ids=ids.concat(shuf(QS.ids.filter(i=>!ids.includes(i))).slice(0,3-ids.length));QSEL=new Set(ids);QTOUCH=1;QS=null;vQuest()}
 
 /* ---------- 教師後台 ---------- */
-let TS={recs:null,sel:null,q:'',sort:'name',days:30,open:null,fd:null,td:ls.get('vm:td','')||''};
+let TS={recs:null,sel:null,q:'',sort:'name',days:30,open:null,fd:null,all:[],who:'stu',td:ls.get('vm:td','')||''};
+function tPick(){TS.recs=TS.all.filter(r=>TS.who==='test'?r.test:!r.test)}
+function tWho(v){TS.who=v;TS.open=null;TS.sel=new Set(v==='test'?[]:ls.get('vm:myCls',[]).map(String));tPick();vTeacher()}
 async function vTeacher(force){const box=$('main');
  if(!API){box.innerHTML='<p>尚未設定 API 網址，無法讀取後台資料。</p>';return}
  if(!adminKey)adminKey=prompt('請輸入教師密碼')||'';if(!adminKey){box.innerHTML='<p>需要教師密碼。</p>';return}
  const fk=TS.days+'|'+!!TS.td;
  if(!TS.recs||force||TS.fd!==fk){box.innerHTML='<p>讀取中…</p>';let j;
   const since=(TS.days&&!TS.td)?Date.now()-TS.days*864e5:0;
-  try{j=await(await fetch(API+'?action=admin&letter='+encodeURIComponent(L)+'&since='+since+'&key='+encodeURIComponent(adminKey))).json()}catch(e){box.innerHTML='<p>讀取失敗（可能離線）。</p>';return}
+  try{j=await(await fetch(API+'?action=admin&letter='+encodeURIComponent(L)+'&since='+since+'&tests=1&key='+encodeURIComponent(adminKey))).json()}catch(e){box.innerHTML='<p>讀取失敗（可能離線）。</p>';return}
   if(!j.ok){adminKey='';box.innerHTML='<p>'+esc(j.msg||'錯誤')+'</p>';return}
-  TS.recs=j.records;TS.fd=fk;TS.open=null;
+  TS.all=j.records;TS.fd=fk;TS.open=null;tPick();
   if(!TS.sel)TS.sel=new Set(ls.get('vm:myCls',[]).map(String))}
  const cl=[...new Set(TS.recs.map(r=>String(r.cls)))].sort((a,b)=>a.localeCompare(b,'zh',{numeric:true}));
  TS.sel=new Set([...TS.sel].filter(c=>cl.includes(c)));
  box.innerHTML=`<h3>字母 ${esc(L)}：作業進度（已答對單字數／總數）</h3>
- <div class="tc"><div>範圍：<select id="tdays" onchange="TS.days=+this.value;vTeacher()">${[[1,'今天'],[7,'近 7 天'],[30,'近 30 天'],[0,'全部']].map(([v,t])=>`<option value="${v}" ${v===TS.days?'selected':''}>${t}</option>`).join('')}</select>
+ ${TS.who==='test'?'<div class="pn" style="border-color:var(--teal)"><b>🧪 目前顯示的是測試帳號</b>，這些成績不會列入學生統計。</div>':''}
+ <div class="tc"><div>帳號：<select id="twho" onchange="tWho(this.value)">${[['stu','學生'],['test','🧪 測試帳號']].map(([v,t])=>`<option value="${v}" ${v===TS.who?'selected':''}>${t}</option>`).join('')}</select>
+  範圍：<select id="tdays" onchange="TS.days=+this.value;vTeacher()">${[[1,'今天'],[7,'近 7 天'],[30,'近 30 天'],[0,'全部']].map(([v,t])=>`<option value="${v}" ${v===TS.days?'selected':''}>${t}</option>`).join('')}</select>
   排序：<select onchange="TS.sort=this.value;tRender()">${[['name','班級／座號'],['t','最近練習'],['acc','正確率 低→高'],['a','作答數 少→多']].map(([v,t])=>`<option value="${v}" ${v===TS.sort?'selected':''}>${t}</option>`).join('')}</select>
   <input id="tq" placeholder="🔍 搜尋姓名／座號／班級" value="${esc(TS.q)}" oninput="TS.q=this.value;tRender(1)">
   教學日：<input type="date" value="${esc(TS.td)}" onchange="TS.td=this.value;ls.set('vm:td',TS.td);vTeacher()">
@@ -788,7 +810,7 @@ function tView(){const q=TS.q.trim().toLowerCase(),now=Date.now(),by={},wr={};
  const F={name:(a,b)=>a.cls.localeCompare(b.cls,'zh',{numeric:true})||(+a.seat-+b.seat)||a.name.localeCompare(b.name,'zh'),t:(a,b)=>a.t-b.t,acc:(a,b)=>acc(a)-acc(b),a:(a,b)=>a.a-b.a}[TS.sort];
  list.sort(TS.sort==='t'?(a,b)=>b.t-a.t:F);return{list,wr}}
 let PWS=new Set;const acc=o=>o.c/o.a;
-function tRender(keep){PWS=new Set(W.map(x=>x.id));
+function tRender(keep){setTimeout(()=>{const b=document.querySelector('[onclick="tSave()"]');if(b&&TS.who==='test')b.style.display='none'},0);PWS=new Set(W.map(x=>x.id));
  const cl=[...new Set(TS.recs.map(r=>String(r.cls)))].sort((a,b)=>a.localeCompare(b,'zh',{numeric:true}));
  $('tchips').innerHTML=`<button class="${TS.sel.size?'':'on'}" onclick="tAll()">全部</button>`+cl.map(c=>`<button class="${TS.sel.has(c)?'on':''}" onclick="tChip('${esc(c).replace(/'/g,'')}')">${esc(c)} 班</button>`).join('')+`<button onclick="tSave()">⭐ 存為我的班級</button>`;
  const{list,wr}=tView(),T={};Object.keys(NM).forEach(m=>T[m]=pool(m).length);const now=Date.now();
@@ -893,5 +915,5 @@ pkRender();
  $('ls').innerHTML=opts.map(x=>`<option ${x===LETTER?'selected':''}>${esc(x)}</option>`).join('');
  $('ls').onchange=e=>{L=e.target.value;page=0;init()};
  $('ls').parentNode.style.display='none';}   // 網址指定字母時，學生不能自行切換
-user=ls.get('vm:user',null);if(user)init();else{$('ov').style.display='flex';setTimeout(()=>$('lc').focus(),50)}
+user=ls.get(UK,null);if(user&&user.tk)init();else{user=null;relogin()}
 </script></body></html>
